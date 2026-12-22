@@ -124,6 +124,9 @@ html:not(.js) .controls { display: none; }
 .chips select { appearance: none; -webkit-appearance: none; padding: .25rem 1.7rem .25rem .6rem; border-radius: 999px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c7f72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right .65rem center / .65rem auto; font-size: .9rem; }
 .search { flex: 1 1 16rem; }
 .search input { width: 100%; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font-size: 1.05rem; }
+
+/* The cross that clears the search is drawn here, in the colour of the page, and stays while there is text, also when the box is not in focus (the browser hides its own then). */
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: .95rem; height: .95rem; margin-left: .5rem; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 1; pointer-events: auto; cursor: pointer; }
 select { padding: .3rem .4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); max-width: 16rem; }
 select.on { border-color: var(--accent); }
 .controls label { font-size: .9rem; color: var(--muted); display: inline-flex; align-items: center; gap: .35rem; }
@@ -134,14 +137,27 @@ select.on { border-color: var(--accent); }
 [aria-pressed="true"] { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--on-accent) !important; }
 .segmented { gap: 0; }
 .segmented button { border-radius: 0; }
+
+/* The buttons of the view are icons; their names are in "title". */
+.segmented button:has(.icon) { display: inline-flex; align-items: center; padding: .4rem .65rem; }
+.segmented .icon { width: 1.05rem; height: 1.05rem; }
 .segmented button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
 .segmented button:last-child { border-radius: 0 var(--radius) var(--radius) 0; margin-left: -1px; }
-.filters summary { display: none; cursor: pointer; color: var(--accent); margin-bottom: .9rem; font-size: .95rem; }
+
+/* The switch of the view and the button that opens and closes the filters: one group, at the end of the row of the search. */
+.tools { display: flex; align-items: center; gap: .9rem; }
+
+/* The button "Filters", with an arrow: down when the filters are closed, up when open. */
+.toggle { display: flex; align-items: center; gap: .35rem; padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent); font-size: .95rem; }
+.toggle::after { content: ""; width: .7rem; height: .7rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4 6 8.5 10.5 4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4 6 8.5 10.5 4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
 .status { font-size: .9rem; color: var(--muted); }
 button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 @media (max-width: 640px) {
   .row.param { display: block; }
-  .filters summary { display: block; }
+
+  /* For the thumb: the switch of the view and the button of the filters are at the right edge. */
+  .search-row .tools { margin-left: auto; }
 }
 @media print {
   .controls { display: none; }
@@ -405,12 +421,14 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <div class="row search-row">
 <label class="search"><span class="visually-hidden">Search by title or author</span>
 <input id="q" type="search" placeholder="Search by title or author" autocomplete="off" spellcheck="false"></label>
+<div class="tools">
 <div id="view" class="segmented" role="group" aria-label="View">
-<button type="button" data-view="cards" aria-pressed="true">Covers</button><button type="button" data-view="table" aria-pressed="false">Table</button>
+<button type="button" data-view="cards" aria-pressed="true" title="Covers" aria-label="Covers"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-view="table" aria-pressed="false" title="Table" aria-label="Table"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<button type="button" id="filters-toggle" class="toggle" aria-expanded="false" aria-controls="filters">Filters</button>
 </div>
 </div>
-<details id="filters" class="filters" open>
-<summary>Filters</summary>
+<div id="filters" class="filters" hidden>
 <div class="row param">
 <div class="chips" role="group" aria-label="Author"><span id="authors" class="set"></span><select id="author-more" aria-label="Other authors"></select></div>
 </div>
@@ -434,7 +452,7 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <button type="button" data-sort="year" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Year</button>
 </div>
 </div>
-</details>
+</div>
 <p class="status"><span id="count" aria-live="polite">110 books</span> <button type="button" id="reset" class="link" hidden>Reset filters</button></p>
 </form>
 
@@ -9860,7 +9878,13 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
   });
   document.documentElement.classList.add("js");
   if (open) window.scrollTo(0, 0);
-  if (matchMedia("(max-width: 640px)").matches) document.getElementById("filters").removeAttribute("open");
+  var toggle = document.getElementById("filters-toggle");
+  var showFilters = (open2) => {
+    document.getElementById("filters").hidden = !open2;
+    toggle.setAttribute("aria-expanded", String(open2));
+  };
+  toggle.addEventListener("click", () => showFilters(toggle.getAttribute("aria-expanded") !== "true"));
+  if (["author", "lang", "format", "kind", "sort"].some((k) => state[k] !== DEFAULTS[k])) showFilters(true);
   apply();
 })();
 </script>
