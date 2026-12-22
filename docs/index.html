@@ -94,12 +94,14 @@ h1 { font: 600 2.6rem/1.15 var(--title); letter-spacing: -.01em; }
 /* ---- styles/controls.css ---- */
 /* Search, chips, selects. Without scripts they do nothing, so they are not shown. */
 html:not(.js) .controls { display: none; }
-.controls { padding: .75rem 0 .5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+
+/* No line under the controls: the list draws its own, under a heading or at the top of the table. */
+.controls { padding: .75rem 0 0; margin-bottom: 1.2rem; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-bottom: .6rem; }
 
 /* A filter: its name, then its choices. One filter in a row. */
 /* The search box and each row of filters stand apart by the same space. */
-.row.search-row, .row.param { margin-bottom: .9rem; }
+.row.search-row, .row.param { margin-bottom: 1rem; }
 .row.param { flex-wrap: nowrap; align-items: baseline; }
 .param .chips { flex: 1; align-items: center; }
 .param .set { display: contents; }
@@ -157,6 +159,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
   .row.param { display: block; }
 
   /* For the thumb: the switch of the view and the button of the filters are at the right edge. */
+  /* The tools stand under the search box here: by the same space as the rows of filters. */
+  .row.search-row { row-gap: 1rem; }
   .search-row .tools { margin-left: auto; }
 }
 @media print {
@@ -228,7 +232,7 @@ a.mark:hover { border-color: var(--accent); color: var(--accent); }
 /* ---- styles/table.css ---- */
 /* The same works as lines of a table: cover, title, author, year, marks. No other HTML: the
    parts of a card become the cells of a line ("display: contents" lifts them out of their boxes). */
-.list.table { display: block; border-top: 1px solid var(--line); }
+.list.table { display: block; }
 .list.table .work { display: grid; grid-template-columns: 2.4rem minmax(0, 1.4fr) minmax(0, 1fr) 2.8rem 13.2rem; align-items: center; gap: .1rem .9rem; padding: .45rem .25rem; border-bottom: 1px solid var(--line); }
 .list.table .w-books, .list.table .book.lead, .list.table .w-meta { display: contents; }
 
