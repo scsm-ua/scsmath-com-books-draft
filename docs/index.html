@@ -4,7 +4,7 @@ READ ME: for a person or an AI who has only this file.
 
 WHAT THIS FILE IS
   The books page of Sri Chaitanya Saraswat Math: 250 books of 110 works.
-  Built on 2026-12-20 by site-builder-v1 from ../phase4-collection/out.
+  Built on 2026-12-22 by site-builder-v1 from ../phase4-collection/out.
   Sources: (the address is not set yet)
 
 THE HTML IS THE DATA
@@ -98,19 +98,30 @@ html:not(.js) .controls { display: none; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-bottom: .6rem; }
 
 /* A filter: its name, then its choices. One filter in a row. */
-.row.param { flex-wrap: nowrap; align-items: baseline; margin-bottom: .45rem; }
-.param .name { flex: 0 0 6.5rem; font-size: .9rem; color: var(--muted); }
+/* The search box and each row of filters stand apart by the same space. */
+.row.search-row, .row.param { margin-bottom: .9rem; }
+.row.param { flex-wrap: nowrap; align-items: baseline; }
 .param .chips { flex: 1; align-items: center; }
 .param .set { display: contents; }
 .chips small { font-size: .8em; opacity: .65; }
 
 /* The portrait of an author: in his chip, and beside his name in a heading of the list. */
 .avatar { width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover; vertical-align: middle; }
-.chips button:has(.avatar) { display: inline-flex; align-items: center; gap: .4rem; padding-left: .2rem; }
+.chips button:has(.avatar) { display: inline-flex; align-items: center; gap: .45rem; padding: .15rem .7rem .15rem .15rem; }
+.chips .avatar { width: 2.2rem; height: 2.2rem; }
+
+/* In a row with portraits every chip, and the select, is as tall as the chips with a portrait. */
+.param .chips:has(.avatar) { align-items: stretch; }
+
+/* The icon of a content type in its chip. */
+.chips button:has(.icon) { display: inline-flex; align-items: center; gap: .35rem; }
+.chips .icon { width: 1em; height: 1em; flex: none; opacity: .8; }
 
 /* A choice that gives an empty list. */
 .chips button.none:not([aria-pressed="true"]) { opacity: .5; }
-.chips select { padding: .25rem .5rem; border-radius: 999px; background: transparent; font-size: .9rem; }
+
+/* The arrow is drawn here: the one of the browser sits at the border and padding does not move it. */
+.chips select { appearance: none; -webkit-appearance: none; padding: .25rem 1.7rem .25rem .6rem; border-radius: 999px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c7f72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right .65rem center / .65rem auto; font-size: .9rem; }
 .search { flex: 1 1 16rem; }
 .search input { width: 100%; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font-size: 1.05rem; }
 select { padding: .3rem .4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); max-width: 16rem; }
@@ -125,12 +136,11 @@ select.on { border-color: var(--accent); }
 .segmented button { border-radius: 0; }
 .segmented button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
 .segmented button:last-child { border-radius: 0 var(--radius) var(--radius) 0; margin-left: -1px; }
-.filters summary { display: none; cursor: pointer; color: var(--accent); margin-bottom: .6rem; font-size: .95rem; }
+.filters summary { display: none; cursor: pointer; color: var(--accent); margin-bottom: .9rem; font-size: .95rem; }
 .status { font-size: .9rem; color: var(--muted); }
 button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 @media (max-width: 640px) {
   .row.param { display: block; }
-  .param .name { display: block; margin-bottom: .25rem; }
   .filters summary { display: block; }
 }
 @media print {
@@ -396,32 +406,26 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <details id="filters" class="filters" open>
 <summary>Filters</summary>
 <div class="row param">
-<span class="name" id="p-author">Author</span>
-<div class="chips" role="group" aria-labelledby="p-author"><span id="authors" class="set"></span><select id="author-more" aria-label="Other authors"></select></div>
+<div class="chips" role="group" aria-label="Author"><span id="authors" class="set"></span><select id="author-more" aria-label="Other authors"></select></div>
 </div>
 <div class="row param">
-<span class="name" id="p-lang">Language</span>
-<div class="chips" role="group" aria-labelledby="p-lang"><span id="lang" class="set"></span><select id="lang-more" aria-label="Other languages"></select></div>
+<div class="chips" role="group" aria-label="Language"><span id="lang" class="set"></span><select id="lang-more" aria-label="Other languages"></select></div>
 </div>
 <div class="row param">
-<span class="name" id="p-format">Content type</span>
-<div id="formats" class="chips" role="group" aria-labelledby="p-format"></div>
+<div id="formats" class="chips" role="group" aria-label="Content type"></div>
 </div>
 <div class="row param">
-<span class="name" id="p-kind">Kind</span>
-<div id="kind" class="chips" role="group" aria-labelledby="p-kind">
+<div id="kind" class="chips" role="group" aria-label="Kind">
 <button type="button" data-kind="books" aria-pressed="true">Books <small></small></button>
 <button type="button" data-kind="other" aria-pressed="false">Other publications <small></small></button>
-<button type="button" data-kind="any" aria-pressed="false">Everything <small></small></button>
 </div>
 </div>
 <div class="row param">
-<span class="name" id="p-sort">Order</span>
-<div id="sort" class="chips" role="group" aria-labelledby="p-sort">
-<button type="button" data-sort="publications" aria-pressed="true">Publications</button>
-<button type="button" data-sort="author" aria-pressed="false">Author</button>
-<button type="button" data-sort="title" aria-pressed="false">Title</button>
-<button type="button" data-sort="year" aria-pressed="false">Year</button>
+<div id="sort" class="chips" role="group" aria-label="Order">
+<button type="button" data-sort="publications" aria-pressed="true"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Publications</button>
+<button type="button" data-sort="author" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Author</button>
+<button type="button" data-sort="title" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Title</button>
+<button type="button" data-sort="year" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Year</button>
 </div>
 </div>
 </details>
@@ -766,8 +770,8 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
     </section>
     <section class="book" id="srimad-bhagavad-gita--sa" lang="sa">
 
-      <a class="cover" href="#srimad-bhagavad-gita" tabindex="-1" style="--ground: url('covers/srimad-bhagavad-gita--sa-s.webp')" data-obj="cover" data-large="covers/srimad-bhagavad-gita--sa-l.webp" data-width="60" data-height="80">
-        <img data-f="small" src="covers/srimad-bhagavad-gita--sa-s.webp" width="60" height="80" loading="lazy" alt="Cover: Srimad Bhagavad Gita">
+      <a class="cover fits" href="#srimad-bhagavad-gita" tabindex="-1" data-obj="cover" data-large="covers/srimad-bhagavad-gita--sa-l.webp" data-width="193" data-height="300">
+        <img data-f="small" src="covers/srimad-bhagavad-gita--sa-s.webp" width="193" height="300" loading="lazy" alt="Cover: Srimad Bhagavad Gita">
         <span class="c-lang" lang="en" aria-hidden="true">sa</span>
       </a>
 
@@ -2365,8 +2369,8 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
   <div class="w-books">
     <section class="book lead" id="the-guardian-of-devotion--en" lang="en" data-main data-selected="10">
 
-      <a class="cover" href="#the-guardian-of-devotion" tabindex="-1" style="--ground: url('covers/the-guardian-of-devotion--en-s.webp')" data-obj="cover" data-large="covers/the-guardian-of-devotion--en-l.webp" data-width="720" data-height="871">
-        <img data-f="small" src="covers/the-guardian-of-devotion--en-s.webp" width="720" height="871" loading="lazy" alt="Cover: The Guardian of Devotion">
+      <a class="cover" href="#the-guardian-of-devotion" tabindex="-1" style="--ground: url('covers/the-guardian-of-devotion--en-s.webp')" data-obj="cover" data-large="covers/the-guardian-of-devotion--en-l.webp" data-width="720" data-height="878">
+        <img data-f="small" src="covers/the-guardian-of-devotion--en-s.webp" width="720" height="878" loading="lazy" alt="Cover: The Guardian of Devotion">
       </a>
 
       <div class="b-head">
@@ -9228,7 +9232,7 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 
 <footer class="bottom">
 <p>Files are kept on scsmath.org and gaudiyadarshan.com. Books are read online on krishnasearch.com. Printed books are sold by the shop of gaudiyadarshan.com.</p>
-<p class="small">Built on 2026-12-20. <noscript>Search and filters need JavaScript. Without it the list shows the English books; a title opens its book.</noscript></p>
+<p class="small">Built on 2026-12-22. <noscript>Search and filters need JavaScript. Without it the list shows the English books; a title opens its book.</noscript></p>
 
 <!-- THE SMALL LISTS. The books name authors, languages and series by id; the names are here, once. -->
 <div id="lists" hidden>
@@ -9237,7 +9241,7 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <li data-id="govinda-maharaj" data-short="Srila B.S. Govinda Maharaj" data-picture="authors/govinda-maharaj.webp">Srila Bhakti Sundar Govinda Dev-Goswami Maharaj</li>
 <li data-id="acharya-maharaj" data-short="Srila Bhakti Nirmal Acharya Maharaj">Srila Bhakti Nirmal Acharya Maharaj</li>
 <li data-id="bhaktisiddhanta-saraswati-thakur" data-short="Srila Bhakti Siddhanta Saraswati Thakur">Srila Bhakti Siddhanta Saraswati Thakur</li>
-<li data-id="bhaktivinod-thakur" data-short="Srila Bhakti Vinod Thakur">Srila Bhakti Vinod Thakur</li>
+<li data-id="bhaktivinod-thakur" data-short="Srila Bhakti Vinod Thakur" data-picture="authors/bhaktivinod-thakur.webp">Srila Bhakti Vinod Thakur</li>
 <li data-id="vrindavan-das-thakur" data-short="Srila Vrindavan Das Thakur">Srila Vrindavan Das Thakur</li>
 <li data-id="krishnadas-kaviraj" data-short="Srila Krishna Das Kaviraj Goswami">Srila Krishna Das Kaviraj Goswami</li>
 <li data-id="rupa-goswami" data-short="Srila Rupa Goswami">Srila Rupa Goswami</li>
@@ -9483,16 +9487,22 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
     else if (s.sort === "year") rows.sort((a, b) => (b.v.year ?? 0) - (a.v.year ?? 0) || byTitle(a, b));
     else if (s.sort === "author") rows.sort((a, b) => model2.authorOrder(a.w) - model2.authorOrder(b.w) || byTitle(a, b));
     else rows.sort((a, b) => publications(b.w) - publications(a.w) || byTitle(a, b));
-    if (s.author !== SELECTED) return rows;
+    const head = (group) => {
+      let last = null;
+      for (const r of group) {
+        const author = r.w.authors.map((id) => model2.authors.get(id)).filter(Boolean).sort((a, b) => a.order - b.order)[0];
+        const name = author?.name ?? OTHER_AUTHORS;
+        if (name !== last) r.heading = { text: name, picture: author?.picture ?? null };
+        last = name;
+      }
+    };
+    if (s.author !== SELECTED) {
+      if (s.sort === "author") head(rows);
+      return rows;
+    }
     const first = rows.filter((r) => r.w.selected !== null).sort((a, b) => model2.authorOrder(a.w) - model2.authorOrder(b.w) || a.w.selected - b.w.selected);
     const rest = rows.filter((r) => r.w.selected === null);
-    let last = null;
-    for (const r of first) {
-      const author = r.w.authors.map((id) => model2.authors.get(id)).filter(Boolean).sort((a, b) => a.order - b.order)[0];
-      const name = author?.name ?? OTHER_AUTHORS;
-      if (name !== last) r.heading = { text: name, picture: author?.picture ?? null };
-      last = name;
-    }
+    head(first);
     if (first.length && rest.length) rest[0].heading = { text: REST, picture: null };
     return [...first, ...rest];
   }
@@ -9525,6 +9535,14 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
   // sites/books/scripts/controls.js
   var esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   var QUICK_AUTHORS = ["sridhar-maharaj", "govinda-maharaj", "bhaktivinod-thakur"];
+  var ICON = {
+    "read-online": "M8 4.2C6.6 3.2 4.6 2.8 2 3v9.5c2.6-.2 4.6.2 6 1.2 1.4-1 3.4-1.4 6-1.2V3c-2.6-.2-4.6.2-6 1.2zM8 4.2v9.5",
+    pdf: "M4 1.8h5L12.2 5v9.2H4zM9 1.8V5h3.2M6 8.5h4M6 11h4",
+    epub: "M4 1.8h8a1 1 0 0 1 1 1v10.4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.8a1 1 0 0 1 1-1zM5.5 4.8h5M5.5 7.3h5M7 11.8h2",
+    audio: "M2.5 10V8a5.5 5.5 0 0 1 11 0v2M2.5 9.5h1.8v4h-.8a1 1 0 0 1-1-1zM13.5 9.5h-1.8v4h.8a1 1 0 0 0 1-1z",
+    buy: "M3 5.5h10l-.7 8.7H3.7zM5.8 5.5v-1a2.2 2.2 0 0 1 4.4 0v1"
+  };
+  var icon = (type) => `<svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${ICON[type]}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   var QUICK_LANGUAGES = 2;
   function makeControls(document2, model2, change) {
     const $ = (sel) => document2.querySelector(sel);
@@ -9533,26 +9551,26 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
     function show(s) {
       state2 = s;
       const n = (patch) => countWith(model2, s, patch);
-      const chip = (key, value, name, picture) => {
+      const chip = (key, value, name, picture, mark = "") => {
         const c = n({ [key]: value });
         const img = picture ? `<img class="avatar" src="${esc(picture)}" alt="" width="64" height="64">` : "";
-        return `<button type="button" data-${key}="${esc(value)}" aria-pressed="${s[key] === value}"${c ? "" : ' class="none"'}>${img}${esc(name)} <small>${c}</small></button>`;
+        return `<button type="button" data-${key}="${esc(value)}" aria-pressed="${s[key] === value}"${c ? "" : ' class="none"'}>${img}${mark}${esc(name)} <small>${c}</small></button>`;
       };
       const option = (key, value, name) => `<option value="${esc(value)}"${s[key] === value ? " selected" : ""}>${esc(name)} (${n({ [key]: value })})</option>`;
       const scope = { ...s, q: "", author: "", format: "" };
       const inScope = model2.works.filter((w) => visible(model2, w, scope));
       const others = model2.authorList.filter((a) => !quick.includes(a) && inScope.some((w) => w.authors.includes(a.id)));
-      $("#authors").innerHTML = chip("author", SELECTED, "Selected") + chip("author", "", "All") + quick.map((a) => chip("author", a.id, a.short ?? a.name, a.picture)).join("");
+      $("#authors").innerHTML = chip("author", SELECTED, "Selected") + quick.map((a) => chip("author", a.id, a.short ?? a.name, a.picture)).join("");
       $("#author-more").innerHTML = `<option value="">Other authors…</option>${others.map((a) => option("author", a.id, a.name)).join("")}`;
       $("#author-more").classList.toggle("on", others.some((a) => a.id === s.author));
       const langs = [...model2.languages.keys()].map((l) => [l, languageCount(model2, s, l)]).filter(([, c]) => c);
       langs.sort((a, b) => (b[0] === "en") - (a[0] === "en") || b[1] - a[1] || model2.langName(a[0]).localeCompare(model2.langName(b[0])));
-      $("#lang").innerHTML = langs.slice(0, QUICK_LANGUAGES).map(([l]) => chip("lang", l, model2.langName(l))).join("") + chip("lang", "any", "All");
+      $("#lang").innerHTML = langs.slice(0, QUICK_LANGUAGES).map(([l]) => chip("lang", l, model2.langName(l))).join("");
       const rest = langs.slice(QUICK_LANGUAGES);
       $("#lang-more").innerHTML = `<option value="">Other languages…</option>${rest.map(([l]) => option("lang", l, model2.langName(l))).join("")}`;
       $("#lang-more").hidden = !rest.length;
       $("#lang-more").classList.toggle("on", rest.some(([l]) => l === s.lang));
-      $("#formats").innerHTML = chip("format", "", "Any") + TYPES.map((t) => chip("format", t, TYPE_NAME[t])).join("");
+      $("#formats").innerHTML = TYPES.map((t) => chip("format", t, TYPE_NAME[t], null, icon(t))).join("");
       for (const b of document2.querySelectorAll("#kind button")) {
         const c = n({ kind: b.dataset.kind });
         b.querySelector("small").textContent = c;
@@ -9564,17 +9582,22 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
     $("#controls").addEventListener("click", (ev) => {
       const b = ev.target.closest("button");
       if (!b) return;
-      if ("author" in b.dataset) change({ author: b.dataset.author });
-      else if ("format" in b.dataset) change({ format: state2.format === b.dataset.format ? "" : b.dataset.format });
-      else if ("lang" in b.dataset) change({ lang: b.dataset.lang });
-      else if ("kind" in b.dataset) change({ kind: b.dataset.kind });
-      else if ("sort" in b.dataset) change({ sort: b.dataset.sort });
-      else if ("view" in b.dataset) change({ view: b.dataset.view });
+      if ("author" in b.dataset) {
+        const author = state2.author === b.dataset.author ? "" : b.dataset.author;
+        change(author === SELECTED ? { author, sort: DEFAULTS.sort } : { author });
+      } else if ("format" in b.dataset) change({ format: state2.format === b.dataset.format ? "" : b.dataset.format });
+      else if ("lang" in b.dataset) change({ lang: state2.lang === b.dataset.lang ? "any" : b.dataset.lang });
+      else if ("kind" in b.dataset) change({ kind: state2.kind === b.dataset.kind ? "any" : b.dataset.kind });
+      else if ("sort" in b.dataset) {
+        const sort = b.dataset.sort;
+        if (sort === "author") change({ sort, author: "" });
+        else change(sort !== DEFAULTS.sort && state2.author === SELECTED ? { sort, author: "" } : { sort });
+      } else if ("view" in b.dataset) change({ view: b.dataset.view });
       else if (b.id === "reset") change({ ...DEFAULTS, view: state2.view });
     });
     $("#q").addEventListener("input", (ev) => change({ q: ev.target.value }));
     $("#author-more").addEventListener("change", (ev) => change({ author: ev.target.value }));
-    $("#lang-more").addEventListener("change", (ev) => change({ lang: ev.target.value || DEFAULTS.lang }));
+    $("#lang-more").addEventListener("change", (ev) => change({ lang: ev.target.value || "any" }));
     return { show };
   }
 
