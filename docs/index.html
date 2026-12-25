@@ -4,7 +4,7 @@ READ ME: for a person or an AI who has only this file.
 
 WHAT THIS FILE IS
   The books page of Sri Chaitanya Saraswat Math: 230 books of 101 works.
-  Built on 2026-12-24 by site-builder-v1 from ../phase4-collection/out.
+  Built on 2026-12-25 by site-builder-v1 from ../phase4-collection/out.
   Sources: (the address is not set yet)
 
 THE HTML IS THE DATA
@@ -100,14 +100,14 @@ button, input, select { font: inherit; color: inherit; }
 /* Over the sky, which is pale: a dark red, with a pale glow where a roof or a tree is behind a letter. */
 .banner-glories { top: 4cqh; font-size: min(1.4rem, 4.9cqw); font-style: italic; color: #6a1c0c; text-shadow: 0 0 .25em #fff8ea, 0 0 .5em #fff8ea, 0 0 .9em #fff8ea; }
 
-/* Over the water, which is dark: a pale gold in spaced capitals, with a dark shade under it. */
-.banner-math { bottom: 5cqh; font-size: min(1.05rem, 3.9cqw); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ffe9b0; text-shadow: 0 1px 2px rgb(20 10 0 / .9), 0 0 .6em rgb(20 10 0 / .75); }
-
 /* Under the banner, who is on it: the left name under the left end, the right name under the right end. */
 .banner-names { display: flex; justify-content: space-between; gap: 1.5rem; margin: .45rem 0 1.6rem; font-size: .85rem; line-height: 1.3; color: var(--muted); text-wrap: balance; /* on a narrow window a name takes two lines: of like length, not one word left alone */ }
 .banner-names p:last-child { text-align: right; }
-h1 { font: 600 2.6rem/1.15 var(--title); letter-spacing: -.01em; }
-.intro { color: var(--muted); margin-top: .25rem; }
+
+/* The title in two lines, in the middle: whose books, then "Books". The line under it follows. */
+h1 { font: 600 2.6rem/1.15 var(--title); letter-spacing: -.01em; text-align: center; text-wrap: balance; }
+h1 span { display: block; }
+.intro { text-align: center; color: var(--muted); margin-top: .25rem; }
 .empty { text-align: center; color: var(--muted); padding: 3rem 0; }
 .bottom { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .bottom p { margin-bottom: .4rem; }
@@ -455,7 +455,6 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <a class="banner-centre" href="https://scsmath.com/">
 <img src="images/banner-centre.webp" srcset="images/banner-centre.webp 672w, images/banner-centre-2x.webp 1344w" sizes="(min-width: 76rem) 52rem, 55vw" width="672" height="378" alt="Sri Chaitanya Saraswat Math in Nabadwip, seen over the water of Govinda Kunda.">
 <p class="banner-glories">All glories to Sri Guru and Sri Gauranga</p>
-<p class="banner-math">Sri Chaitanya Saraswat Math</p>
 </a>
 <a href="https://scsmath.com/docs/sridhar_maharaj.html"><img src="images/banner-right.webp" srcset="images/banner-right.webp 1x, images/banner-right-2x.webp 2x" width="200" height="192" alt="Srila B.R. Sridhar Maharaj"></a>
 </div>
@@ -463,7 +462,7 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 <p>Srila B.S. Govinda Maharaj, Sevaite-President-Acharyya</p>
 <p>Founder-President-Acharyya, Srila B.R. Sridhar Maharaj</p>
 </div>
-<h1>Books</h1>
+<h1>Sri Chaitanya Saraswat Math <span>Books</span></h1>
 <p class="intro">Read online, download, listen, or buy in print.</p>
 </header>
 
@@ -8039,7 +8038,7 @@ html:not(.js) .work:target .w-meta .marks, html:not(.js) .work:target .w-meta .l
 
 <footer class="bottom">
 <p>Files are kept on scsmath.org and gaudiyadarshan.com. Books are read online on krishnasearch.com. Printed books are sold by the shop of gaudiyadarshan.com.</p>
-<p class="small">Built on 2026-12-24. <noscript>Search and filters need JavaScript. Without it the list shows the English books; a title opens its book.</noscript></p>
+<p class="small">Built on 2026-12-25. <noscript>Search and filters need JavaScript. Without it the list shows the English books; a title opens its book.</noscript></p>
 
 <!-- THE SMALL LISTS. The books name authors, languages and series by id; the names are here, once. -->
 <div id="lists" hidden>
